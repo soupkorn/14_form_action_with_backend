@@ -1,7 +1,11 @@
+import { useContext } from "react";
 import { useActionState } from "react";
+import { OpinionsContext } from "../store/opinions-context";
 
 export function NewOpinion() {
-  function shareOpinionAction(prevFormState, formData) {
+  const { addOpinion } = useContext(OpinionsContext);
+
+  async function shareOpinionAction(prevFormState, formData) {
     const title = formData.get("title");
     const body = formData.get("body");
     const userName = formData.get("userName");
@@ -30,6 +34,8 @@ export function NewOpinion() {
         },
       };
     }
+
+    await addOpinion({ title, body, userName });
 
     return {
       errors: null,
